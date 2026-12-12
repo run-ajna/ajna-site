@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ajna Labs</title>
+<meta name="claude:search" content="One-page company website for Ajna Labs, an AI startup making reinforcement learning environments. A dark landing page with a full-screen particle animation that untangles from chaos into one clear glowing line, a centered headline and tagline, and links to separate Blog and Careers pages.">
+<meta name="description" content="We make reinforcement learning environments for legibility and coding agents.">
+<meta property="og:title" content="Ajna Labs">
+<meta property="og:description" content="We make reinforcement learning environments for legibility and coding agents.">
+<meta property="og:image" content="https://ajnalabs.dev/og.png">
+<meta property="og:url" content="https://ajnalabs.dev">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0F1115">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..600;1,400&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0F1115;--paper:#F4F1EA;--muted:#9A958A;--soft:#C9C3B6;--accent:#E39A4C;--line:rgba(244,241,234,.12);}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--ink);color:var(--paper);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+canvas#field{position:fixed;inset:0;width:100%;height:100%;display:block}
+.vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,rgba(15,17,21,0) 35%,rgba(15,17,21,.85) 100%)}
+header{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:28px 40px;z-index:5}
+header img{height:24px;width:auto;display:block}
+nav{display:flex;gap:32px}
+nav a{text-decoration:none;background:none;border:0;color:var(--soft);font:500 15px Inter,sans-serif;letter-spacing:.02em;cursor:pointer;padding:6px 0;position:relative;transition:color .2s}
+nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+nav a:hover,nav a:focus-visible{color:var(--paper);outline:none}
+nav a:hover::after,nav a:focus-visible::after{transform:scaleX(1)}
+main{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:12vh !important;text-align:center;padding:0 24px;pointer-events:none;z-index:2}
+h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(52px,8.4vw,128px);line-height:.98;letter-spacing:-.025em;opacity:0;animation:rise 1.4s .4s cubic-bezier(.2,.7,.2,1) forwards}
+.tag{margin-top:26px;max-width:600px;font-size:clamp(16px,1.5vw,19px);line-height:1.5;color:var(--soft);opacity:0;animation:rise 1.4s .9s cubic-bezier(.2,.7,.2,1) forwards}
+.grain{position:fixed;inset:-50%;pointer-events:none;z-index:3;opacity:.07;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");animation:grain 1.2s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,1%)}100%{transform:translate(0,0)}}
+.pill{pointer-events:auto;text-decoration:none;display:inline-flex;align-items:center;gap:10px;margin-bottom:30px;padding:7px 8px 7px 14px;border:1px solid rgba(244,241,234,.16);border-radius:999px;background:rgba(20,22,27,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--soft);font:500 13px Inter,sans-serif;cursor:pointer;opacity:0;animation:rise 1.2s .2s cubic-bezier(.2,.7,.2,1) forwards;transition:border-color .2s,color .2s}
+.pill:hover{border-color:rgba(227,154,76,.6);color:var(--paper)}
+.pill b{font-weight:600;color:var(--ink);background:var(--accent);border-radius:999px;padding:3px 9px;font-size:11px;letter-spacing:.04em;text-transform:uppercase}
+.pill i{font-style:normal;color:var(--accent)}
+.note{pointer-events:auto;display:inline-flex;align-items:center;gap:10px;margin-bottom:30px;color:var(--soft);font:500 14px Inter,sans-serif;letter-spacing:.01em;text-decoration:none;opacity:0;animation:rise 1.2s .2s cubic-bezier(.2,.7,.2,1) forwards;transition:color .2s}
+.note .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 rgba(227,154,76,.6);animation:ping 2.4s ease-out infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(227,154,76,.55)}70%{box-shadow:0 0 0 10px rgba(227,154,76,0)}100%{box-shadow:0 0 0 0 rgba(227,154,76,0)}}
+.note .ar{color:var(--accent);transition:transform .2s}
+.note:hover{color:var(--paper)}.note:hover .ar{transform:translateX(3px)}
+header,footer{opacity:0;animation:fade 1.6s .1s ease forwards}
+@keyframes fade{to{opacity:1}}
+@view-transition{navigation:auto}
+header img{view-transition-name:logo}nav{view-transition-name:nav}
+::view-transition-old(root){animation:vt-out .35s ease both}::view-transition-new(root){animation:vt-in .55s cubic-bezier(.2,.7,.2,1) both}
+@keyframes vt-out{to{opacity:0;transform:scale(.985)}}@keyframes vt-in{from{opacity:0;transform:translateY(14px)}}
+footer{position:fixed;bottom:22px;left:40px;right:40px;display:flex;justify-content:space-between;font-size:13px;color:var(--muted);z-index:5}
+footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--paper)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (max-width:640px){header{padding:20px 22px}header img{height:20px}nav{gap:22px}nav a{font-size:14px}main{padding:0 22px 16vh!important}h1{font-size:clamp(46px,13.5vw,64px);line-height:1}.tag{font-size:16px;margin-top:18px}.note{font-size:13px;margin-bottom:22px}footer{left:22px;right:22px;bottom:18px;font-size:12px}}
+@media (prefers-reduced-motion:reduce){h1,.tag,.pill,.note,header,footer{animation:none;opacity:1}.note .dot{animation:none}.grain{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="field" aria-hidden="true"></canvas>
+<div class="vignette"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header>
+  <a href="/" aria-label="Ajna Labs home"><img src="logo-white.png" alt="Ajna Labs"></a>
+  <nav aria-label="Main">
+    <a href="blog.html">Blog</a>
+    <a href="careers.html">Careers</a>
+  </nav>
+</header>
+
+<main>
+  <a class="note" href="blog.html"><span class="dot"></span>First benchmark results, January 2027<span class="ar">→</span></a>
+  <h1>Capable and legible.</h1>
+  <p class="tag">We make reinforcement learning environments for legibility and coding agents.</p>
+</main>
+
+<footer>
+  <span>© 2026 Ajna Labs · San Francisco</span>
+  <span></span>
+</footer>
+
+<script>
+/* ---------- chaos to clarity ---------- */
+(function(){
+  const cv=document.getElementById('field'),ctx=cv.getContext('2d');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W=0,H=0,DPR,P=[],N,mx=-9999,my=-9999,mInf=0,mobile=false;
+  addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;mInf=1});
+  addEventListener('pointerleave',()=>{mInf=0});
+  addEventListener('touchend',()=>{mInf=0});
+  const CYCLE=11000;
+  const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+  function resize(force){
+    const nw=innerWidth,nh=innerHeight;
+    if(!force&&Math.abs(nw-W)<2&&Math.abs(nh-H)<160){H=nh;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);return;} // ignore mobile URL-bar jiggle
+    DPR=Math.min(devicePixelRatio||1,2);W=nw;H=nh;mobile=W<700;
+    cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);
+    N=Math.round(Math.min(900,Math.max(mobile?320:380,W*H/(mobile?1500:2200))));init();
+  }
+  function init(){P=[];for(let i=0;i<N;i++)P.push({u:i/N,x:Math.random()*W,y:Math.random()*H,s:.6+Math.random()*1.4,seed:Math.random()*1000});
+    ctx.fillStyle='#0F1115';ctx.fillRect(0,0,W,H);}
+  function flow(x,y,t){return Math.sin(x*.0042+t*.00031)*1.7+Math.cos(y*.0051-t*.00027)*1.5+Math.sin((x+y)*.0023+t*.0002)*1.1;}
+  function order(t){const c=(t%CYCLE)/CYCLE;
+    if(c<.25)return 0;if(c<.45)return ease((c-.25)/.20);if(c<.82)return 1;return 1-ease((c-.82)/.18);}
+  function lineY(x,t){const cy=H*(mobile?.74:.68),a=mobile?.035:.05;return cy+Math.sin(x*(mobile?.008:.0035)+t*.0006)*H*a+Math.sin(x*.0011-t*.0003)*H*.035;}
+  function frame(t){
+    const o=reduce?1:order(t);
+    ctx.fillStyle=`rgba(15,17,21,${0.045+0.1*o})`;ctx.fillRect(0,0,W,H);
+    const span=W*1.15,off=-W*.075;
+    ctx.globalCompositeOperation='lighter';
+    for(const p of P){
+      let ang=flow(p.x,p.y,t)+p.seed;
+      const ddx=p.x-mx,ddy=p.y-my,near=mInf*Math.max(0,1-Math.sqrt(ddx*ddx+ddy*ddy)/(mobile?130:180));
+      if(near>0)ang=ang*(1-near)+(Math.sin(t*.0004)*.25)*near;
+      p.x+=Math.cos(ang)*p.s*1.6;p.y+=Math.sin(ang)*p.s*1.6;p.n=near;
+      if(p.x<-20)p.x=W+20;if(p.x>W+20)p.x=-20;if(p.y<-20)p.y=H+20;if(p.y>H+20)p.y=-20;
+      const u=(p.u+t*.000035)%1,tx=off+u*span,ty=lineY(tx,t)+Math.sin(p.seed+t*.002)*(1-o)*6;
+      const dx=p.x+(tx-p.x)*o,dy=p.y+(ty-p.y)*o;
+      const w=Math.max(o,(p.n||0)*.85);
+      const r=Math.round(150+(227-150)*w),g=Math.round(146+(154-146)*w),b=Math.round(138+(76-138)*w);
+      const alpha=(.62+.28*w)*(o>.5?.8:1),size=1.2+.4*w;
+      ctx.fillStyle=`rgba(${r},${g},${b},${alpha})`;ctx.fillRect(dx,dy,size,size);
+    }
+    ctx.globalCompositeOperation='source-over';
+    if(!reduce)requestAnimationFrame(frame);
+  }
+  addEventListener('resize',()=>resize(false));resize(true);
+  if(reduce){for(let i=0;i<40;i++)frame(0);}else requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
