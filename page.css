@@ -51,10 +51,10 @@ h2{font-size:clamp(38px,4.4vw,64px);line-height:1.05;max-width:18ch}
 .hero .inner{position:relative;z-index:1}
 .chakra-wrap{position:absolute;left:50%;top:50%;width:min(132vh,150vw);aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none}
 .chakra{position:absolute;inset:0;width:100%;height:100%;color:var(--ink);overflow:visible}
-.chakra-wrap{-webkit-mask-image:radial-gradient(ellipse 41% 19% at 50% 50%,rgba(0,0,0,.06) 45%,#000 100%);mask-image:radial-gradient(ellipse 41% 19% at 50% 50%,rgba(0,0,0,.06) 45%,#000 100%)}
+.chakra-wrap{-webkit-mask-image:radial-gradient(ellipse 41% 19% at 50% 50%,rgba(0,0,0,.035) 45%,#000 100%);mask-image:radial-gradient(ellipse 41% 19% at 50% 50%,rgba(0,0,0,.035) 45%,#000 100%)}
 .chakra .ln{fill:none;stroke:currentColor;stroke-width:1;vector-effect:non-scaling-stroke}
-.chakra .strong{opacity:.30}.chakra .soft{opacity:.18}.chakra .faint{opacity:.10}
-.chakra .accent{stroke:var(--accent);opacity:.45}
+.chakra .strong{opacity:.46}.chakra .soft{opacity:.28}.chakra .faint{opacity:.16}
+.chakra .accent{stroke:var(--accent);opacity:.62}
 .chakra .dots{stroke-dasharray:0 .0065;stroke-linecap:round;stroke-width:2.2}
 .hero.dark .chakra{color:var(--paper)}
 .hero.dark .chakra .accent{stroke:var(--accent-lt)}
