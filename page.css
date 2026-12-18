@@ -45,6 +45,11 @@ h2{font-size:clamp(38px,4.4vw,64px);line-height:1.05;max-width:18ch}
 .center .inner{display:flex;flex-direction:column;align-items:center}
 .center h1,.center .lead{margin-left:auto;margin-right:auto}
 .center h1{max-width:none;white-space:nowrap;font-size:clamp(36px,10vw,120px)}
+.site-header nav{margin-left:auto}
+.lockup{line-height:0}
+.lockup img{display:block;width:min(640px,72vw);height:auto;margin:0 auto}
+.center .lockup+.lead{margin-top:clamp(28px,3.4vw,44px)}
+.lead.tagline{color:var(--accent-lt)}
 
 /* ---------- home: Ajna chakra line drawing behind the headline ---------- */
 .hero{position:relative;overflow:hidden}
